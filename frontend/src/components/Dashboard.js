@@ -138,7 +138,7 @@ const Dashboard = () => {
     <div className="p-6 max-w-7xl mx-auto">
       <div className="mb-8">
         <h1 className="text-3xl font-bold text-gray-900">
-          {user?.role === 'admin' ? 'Admin Dashboard' : 'Client Portal'}
+          {user?.role === 'admin' ? 'Admin Dashboard' : '3PL Client Portal'}
         </h1>
         <p className="text-gray-600 mt-2">
           Welcome back! Here's an overview of your logistics platform.
