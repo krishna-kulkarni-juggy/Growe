@@ -246,6 +246,7 @@ def seed_leases(warehouses):
     db.leases.delete_many({})
     db.leases.insert_many(leases)
     print("✅ Leases seeded")
+    return leases
 
 def seed_deals(three_pls):
     deals = [
