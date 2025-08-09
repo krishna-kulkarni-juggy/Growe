@@ -329,13 +329,14 @@ class ClientPortalBackendTester:
                 
                 # Check CORS headers
                 cors_headers = {
-                    'Access-Control-Allow-Origin': response.headers.get('Access-Control-Allow-Origin'),
-                    'Access-Control-Allow-Methods': response.headers.get('Access-Control-Allow-Methods'),
-                    'Access-Control-Allow-Headers': response.headers.get('Access-Control-Allow-Headers')
+                    'Access-Control-Allow-Origin': response.headers.get('access-control-allow-origin'),
+                    'Access-Control-Allow-Methods': response.headers.get('access-control-allow-methods'),
+                    'Access-Control-Allow-Headers': response.headers.get('access-control-allow-headers'),
+                    'Access-Control-Allow-Credentials': response.headers.get('access-control-allow-credentials')
                 }
                 
                 if cors_headers['Access-Control-Allow-Origin']:
-                    self.log_test("CORS Configuration", True, f"CORS headers present: {cors_headers['Access-Control-Allow-Origin']}")
+                    self.log_test("CORS Configuration", True, f"CORS headers present: Origin={cors_headers['Access-Control-Allow-Origin']}, Credentials={cors_headers['Access-Control-Allow-Credentials']}")
                 else:
                     self.log_test("CORS Configuration", False, "CORS headers missing - may cause frontend issues")
                     
