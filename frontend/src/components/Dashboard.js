@@ -181,7 +181,7 @@ const Dashboard = () => {
           const navigateTo = index === 0 ? '/crm' : 
                            index === 1 ? '/map' : 
                            index === 2 ? '/crm' :
-                           index === 3 ? '/leases' : '/shipper-intake';
+                           index === 3 ? '/leases' : '/portal';
           
           return (
             <a 
