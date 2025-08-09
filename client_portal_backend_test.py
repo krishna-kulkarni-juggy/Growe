@@ -327,18 +327,20 @@ class ClientPortalBackendTester:
             if response.status_code == 200:
                 self.log_test("API Connectivity", True, "Backend API is accessible")
                 
-                # Check CORS headers
-                cors_headers = {
-                    'Access-Control-Allow-Origin': response.headers.get('access-control-allow-origin'),
-                    'Access-Control-Allow-Methods': response.headers.get('access-control-allow-methods'),
-                    'Access-Control-Allow-Headers': response.headers.get('access-control-allow-headers'),
-                    'Access-Control-Allow-Credentials': response.headers.get('access-control-allow-credentials')
-                }
+                # Check CORS headers (case-insensitive)
+                cors_origin = None
+                cors_credentials = None
                 
-                if cors_headers['Access-Control-Allow-Origin']:
-                    self.log_test("CORS Configuration", True, f"CORS headers present: Origin={cors_headers['Access-Control-Allow-Origin']}, Credentials={cors_headers['Access-Control-Allow-Credentials']}")
+                for header_name, header_value in response.headers.items():
+                    if header_name.lower() == 'access-control-allow-origin':
+                        cors_origin = header_value
+                    elif header_name.lower() == 'access-control-allow-credentials':
+                        cors_credentials = header_value
+                
+                if cors_origin:
+                    self.log_test("CORS Configuration", True, f"CORS headers present: Origin={cors_origin}, Credentials={cors_credentials}")
                 else:
-                    self.log_test("CORS Configuration", False, "CORS headers missing - may cause frontend issues")
+                    self.log_test("CORS Configuration", False, f"CORS headers missing - available headers: {list(response.headers.keys())}")
                     
             else:
                 self.log_test("API Connectivity", False, f"Health check failed: HTTP {response.status_code}")
