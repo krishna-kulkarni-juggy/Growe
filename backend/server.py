@@ -466,8 +466,10 @@ async def update_action_item(item_id: str, action_item: ActionItemUpdate, curren
         raise HTTPException(status_code=404, detail="Action item not found")
     
     updated_item = db.action_items.find_one({"id": item_id})
-    updated_item["id"] = str(updated_item["_id"])
-    del updated_item["_id"]
+    if "id" not in updated_item:
+        updated_item["id"] = str(updated_item["_id"])
+    if "_id" in updated_item:
+        del updated_item["_id"]
     return updated_item
 
 @app.get("/api/action-items")
