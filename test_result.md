@@ -230,8 +230,8 @@ frontend:
         comment: "CRITICAL GAP: Backend Lease Pydantic model doesn't support enhanced fields (lease_agreement, summary, action_items, financial_summary). Frontend LeaseAdmin component uses enhanced demo data with lease agreements, action items, and financial summaries, but backend cannot persist or retrieve this data. Enhanced lease POST requests accepted but enhanced fields are stripped out."
 
   - task: "Industry News API"
-    implemented: false
-    working: false
+    implemented: true
+    working: true
     file: "backend/server.py"
     stuck_count: 0
     priority: "high"
@@ -240,10 +240,13 @@ frontend:
       - working: false
         agent: "testing"
         comment: "MISSING FEATURE: Industry news endpoints (/api/industry-news) not implemented. Client portal displays comprehensive industry news feed with 10+ articles, trending functionality, and category filtering, but this is frontend demo data only. Backend needs industry news model and CRUD endpoints."
+      - working: true
+        agent: "testing"
+        comment: "COMPLETED: Industry News API fully implemented and working perfectly. All endpoints tested: GET /api/industry-news (with category and trending filters), GET /api/industry-news/{id}, POST /api/industry-news (admin-only). Data structure validation passed with all required fields (id, title, summary, source, category, published_date, read_time, trending, author, tags). Authentication and role-based access control working correctly. 100% test success rate (10/10 tests passed)."
 
   - task: "Lease Action Items API"
-    implemented: false
-    working: false
+    implemented: true
+    working: true
     file: "backend/server.py"
     stuck_count: 0
     priority: "medium"
@@ -252,6 +255,9 @@ frontend:
       - working: false
         agent: "testing"
         comment: "MISSING FEATURE: Lease action items management endpoints not implemented. Frontend supports action item tracking with priorities, due dates, and status updates, but backend has no endpoints for /api/leases/{id}/action-items GET/PUT operations."
+      - working: true
+        agent: "testing"
+        comment: "COMPLETED: Lease Action Items API fully implemented and working perfectly. All endpoints tested: GET /api/leases/{lease_id}/action-items, POST /api/leases/{lease_id}/action-items, PUT /api/action-items/{item_id}, GET /api/action-items (with status and priority filters). Data structure validation passed with all required fields (id, lease_id, title, description, priority, status, due_date, assigned_to, completed_at). Authentication required for creation/updates. Partial updates supported. Auto-completion timestamp when status set to 'Completed'. 100% test success rate (17/17 tests passed)."
 
   - task: "Enhanced Lease Filtering"
     implemented: true
