@@ -370,6 +370,103 @@ async def get_dashboard_stats():
         "new_leads": new_leads
     }
 
+# Industry News endpoints
+@app.get("/api/industry-news")
+async def get_industry_news(category: Optional[str] = None, trending: Optional[bool] = None):
+    """Get industry news articles, optionally filtered by category or trending status"""
+    query = {}
+    if category:
+        query["category"] = category
+    if trending is not None:
+        query["trending"] = trending
+    
+    news = list(db.industry_news.find(query).sort("published_date", -1))
+    for article in news:
+        article["id"] = str(article["_id"])
+        del article["_id"]
+    return news
+
+@app.get("/api/industry-news/{news_id}")
+async def get_industry_news_by_id(news_id: str):
+    """Get a specific industry news article by ID"""
+    article = db.industry_news.find_one({"_id": news_id}) or db.industry_news.find_one({"id": news_id})
+    if not article:
+        raise HTTPException(status_code=404, detail="News article not found")
+    
+    article["id"] = str(article.get("_id", news_id))
+    if "_id" in article:
+        del article["_id"]
+    return article
+
+@app.post("/api/industry-news")
+async def create_industry_news(news: IndustryNews, current_user: dict = Depends(verify_token)):
+    """Create a new industry news article (admin only)"""
+    if current_user.get("role") != "admin":
+        raise HTTPException(status_code=403, detail="Admin access required")
+    
+    news_dict = news.dict()
+    news_dict["created_at"] = datetime.now()
+    news_dict["id"] = str(uuid.uuid4())
+    
+    result = db.industry_news.insert_one(news_dict)
+    return IndustryNews(**news_dict)
+
+# Action Items endpoints
+@app.get("/api/leases/{lease_id}/action-items")
+async def get_lease_action_items(lease_id: str):
+    """Get action items for a specific lease"""
+    action_items = list(db.action_items.find({"lease_id": lease_id}).sort("due_date", 1))
+    for item in action_items:
+        item["id"] = str(item["_id"])
+        del item["_id"]
+    return action_items
+
+@app.post("/api/leases/{lease_id}/action-items")
+async def create_action_item(lease_id: str, action_item: ActionItem, current_user: dict = Depends(verify_token)):
+    """Create a new action item for a lease"""
+    action_item_dict = action_item.dict()
+    action_item_dict["lease_id"] = lease_id
+    action_item_dict["created_at"] = datetime.now()
+    action_item_dict["id"] = str(uuid.uuid4())
+    
+    result = db.action_items.insert_one(action_item_dict)
+    return ActionItem(**action_item_dict)
+
+@app.put("/api/action-items/{item_id}")
+async def update_action_item(item_id: str, action_item: ActionItem, current_user: dict = Depends(verify_token)):
+    """Update an action item"""
+    action_item_dict = action_item.dict(exclude_unset=True)
+    if action_item_dict.get("status") == "Completed" and "completed_at" not in action_item_dict:
+        action_item_dict["completed_at"] = datetime.now()
+    
+    result = db.action_items.update_one(
+        {"id": item_id}, 
+        {"$set": action_item_dict}
+    )
+    
+    if result.matched_count == 0:
+        raise HTTPException(status_code=404, detail="Action item not found")
+    
+    updated_item = db.action_items.find_one({"id": item_id})
+    updated_item["id"] = str(updated_item["_id"])
+    del updated_item["_id"]
+    return updated_item
+
+@app.get("/api/action-items")
+async def get_all_action_items(status: Optional[str] = None, priority: Optional[str] = None):
+    """Get all action items, optionally filtered by status or priority"""
+    query = {}
+    if status:
+        query["status"] = status
+    if priority:
+        query["priority"] = priority
+    
+    action_items = list(db.action_items.find(query).sort("due_date", 1))
+    for item in action_items:
+        item["id"] = str(item["_id"])
+        del item["_id"]
+    return action_items
+
 if __name__ == "__main__":
     import uvicorn
     uvicorn.run(app, host="0.0.0.0", port=8001)
