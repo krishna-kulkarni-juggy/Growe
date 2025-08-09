@@ -125,6 +125,7 @@ const Login = () => {
             <div className="text-xs text-blue-700 space-y-1">
               <div><strong>Admin:</strong> admin@growe.com / admin123</div>
               <div><strong>3PL Partner:</strong> partner@logistics.com / partner123</div>
+              <div><strong>Shipper:</strong> shipper@techstart.com / shipper123</div>
             </div>
           </div>
         </form>
