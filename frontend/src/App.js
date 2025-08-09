@@ -47,6 +47,7 @@ function AppContent() {
             <Route path="/leases" element={<LeaseAdmin />} />
             <Route path="/shipper-intake" element={<ShipperIntake />} />
             <Route path="/portal" element={<ClientPortal />} />
+            <Route path="/shipper-portal" element={<ShipperPortal />} />
             <Route path="*" element={<Navigate to="/dashboard" />} />
           </Routes>
         </main>
