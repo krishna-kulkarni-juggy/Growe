@@ -78,7 +78,7 @@ const ClientPortal = () => {
         ];
 
         // Fetch real industry news from API
-        const backendUrl = import.meta.env.VITE_BACKEND_URL || process.env.REACT_APP_BACKEND_URL || 'http://localhost:8001';
+        const backendUrl = process.env.REACT_APP_BACKEND_URL;
         const newsResponse = await axios.get(`${backendUrl}/api/industry-news`);
         
         // Transform API data to match frontend expectations
