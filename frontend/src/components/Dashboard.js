@@ -154,7 +154,7 @@ const Dashboard = () => {
             { name: 'CRM System', href: '/crm', icon: '🏢' },
             { name: 'Map View', href: '/map', icon: '🗺️' },
             { name: 'Lease Admin', href: '/leases', icon: '📋' },
-            { name: 'Client Portal', href: '/portal', icon: '👤' },
+            { name: '3PL Client Portal', href: '/portal', icon: '👤' },
             { name: 'Shipper Portal', href: '/shipper-portal', icon: '🚛' },
             { name: 'Shipper Form', href: '/shipper-intake', icon: '📝' }
           ].map((item) => (
