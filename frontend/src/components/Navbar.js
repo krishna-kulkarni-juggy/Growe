@@ -8,7 +8,8 @@ import {
   FileText,
   Inbox,
   LogOut,
-  User
+  User,
+  Truck
 } from 'lucide-react';
 
 const Navbar = () => {
