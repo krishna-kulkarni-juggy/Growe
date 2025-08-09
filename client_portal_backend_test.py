@@ -328,20 +328,15 @@ class ClientPortalBackendTester:
         for endpoint, method, name, test_data in admin_only_tests:
             try:
                 if method == "POST":
-                    # Try to create with minimal data
-                    test_data = {"test": "data"}
                     response = requests.post(f"{API_BASE}{endpoint}", json=test_data, headers=partner_headers)
                 else:
                     response = requests.request(method, f"{API_BASE}{endpoint}", headers=partner_headers)
-                    
-                # Debug: print response details
-                print(f"DEBUG: {method} {endpoint} -> {response.status_code}: {response.text[:100]}")
                     
                 if response.status_code == 403:
                     self.log_test(f"Admin-Only {name}", True, f"3PL partner correctly denied {method} access to {endpoint}")
                 elif response.status_code == 422:
                     # Validation error means they have access but data is invalid
-                    self.log_test(f"Admin-Only {name}", False, f"3PL partner has {method} access to {endpoint} - should be admin-only")
+                    self.log_test(f"Admin-Only {name}", False, f"3PL partner has {method} access to {endpoint} - should be admin-only (got validation error)")
                 elif response.status_code == 200 or response.status_code == 201:
                     # Success means they have access
                     self.log_test(f"Admin-Only {name}", False, f"3PL partner has {method} access to {endpoint} - should be admin-only")
