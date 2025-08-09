@@ -605,21 +605,9 @@ The automation revolution is not just about replacing human workers—it's about
 
         {/* Digital Advertisement Section */}
         <div className="bg-gradient-to-r from-blue-600 to-purple-700 rounded-lg shadow-lg mb-6 overflow-hidden">
-          <div className="relative p-4">
-            {/* Background Pattern */}
-            <div className="absolute inset-0 opacity-10">
-              <svg className="w-full h-full" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                  <pattern id="ad-pattern" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
-                    <circle cx="20" cy="20" r="2" fill="white" />
-                  </pattern>
-                </defs>
-                <rect width="100%" height="100%" fill="url(#ad-pattern)" />
-              </svg>
-            </div>
-
-            <div className="relative flex items-center justify-between">
-              {/* Ad Content */}
+          <div className="p-4 space-y-4">
+            {/* Primary SBA Loan Ad */}
+            <div className="flex items-center justify-between bg-white bg-opacity-10 rounded-lg p-3">
               <div className="flex-1 pr-4">
                 <div className="flex items-center mb-2">
                   <div className="bg-white bg-opacity-20 rounded-full p-1.5 mr-2">
@@ -638,62 +626,158 @@ The automation revolution is not just about replacing human workers—it's about
                   </div>
                 </div>
                 
-                <h3 className="text-lg font-bold text-white mb-2 leading-tight">
+                <h3 className="text-lg font-bold text-white mb-1 leading-tight">
                   You are prequalified for a $500K SBA Working capital loan from Stripe*
                 </h3>
                 
-                <div className="flex items-center text-white text-xs space-x-4 mb-2">
+                <div className="flex items-center text-white text-xs space-x-3">
                   <div className="flex items-center">
                     <CheckCircle className="h-3 w-3 mr-1" />
                     No personal guarantee
                   </div>
                   <div className="flex items-center">
                     <CheckCircle className="h-3 w-3 mr-1" />
-                    Use for any business purpose
+                    Fast approval
                   </div>
                   <div className="flex items-center">
                     <CheckCircle className="h-3 w-3 mr-1" />
-                    Build business credit
+                    Build credit
                   </div>
                 </div>
-
-                <p className="text-xs text-blue-200 italic">
-                  *Terms and conditions apply
-                </p>
               </div>
 
-              {/* Call-to-Action */}
               <div className="flex-shrink-0">
-                <div className="bg-white rounded-lg p-3 shadow-lg text-center min-w-[140px]">
-                  <div className="text-2xl font-bold text-purple-600 mb-1">
-                    $500K
-                  </div>
-                  <div className="text-xs text-gray-600 mb-2">
-                    Available Now
-                  </div>
+                <div className="bg-white rounded-lg p-3 shadow-lg text-center min-w-[120px]">
+                  <div className="text-xl font-bold text-purple-600 mb-1">$500K</div>
                   <button 
-                    className="bg-gradient-to-r from-green-500 to-green-600 text-white px-4 py-2 rounded-md font-semibold hover:from-green-600 hover:to-green-700 transition-all transform hover:scale-105 shadow-md text-sm w-full"
+                    className="bg-gradient-to-r from-green-500 to-green-600 text-white px-3 py-2 rounded-md font-semibold hover:from-green-600 hover:to-green-700 transition-all text-sm w-full"
                     onClick={() => {
-                      toast.success('Redirecting to Stripe Capital application...');
-                      // In a real implementation, this would redirect to Stripe's application page
+                      toast.success('Redirecting to Stripe Capital...');
                       window.open('https://stripe.com/capital', '_blank');
                     }}
                   >
-                    Apply Now
-                    <ArrowRight className="h-3 w-3 ml-1 inline" />
+                    Apply Now →
                   </button>
-                  <p className="text-xs text-gray-500 mt-1">
-                    No credit impact
-                  </p>
                 </div>
               </div>
             </div>
 
-            {/* Stripe Branding */}
-            <div className="absolute bottom-1 right-3 flex items-center text-white text-xs opacity-75">
-              <span className="mr-1">Powered by</span>
-              <div className="bg-white text-purple-600 px-1.5 py-0.5 rounded text-xs font-semibold">
-                stripe
+            {/* Equipment Financing Ad */}
+            <div className="flex items-center justify-between bg-white bg-opacity-10 rounded-lg p-3">
+              <div className="flex-1 pr-4">
+                <div className="flex items-center mb-2">
+                  <div className="bg-orange-500 rounded-full p-1.5 mr-2">
+                    <Building className="h-4 w-4 text-white" />
+                  </div>
+                  <span className="bg-orange-400 text-orange-900 text-xs font-bold px-2 py-1 rounded-full">
+                    EQUIPMENT FINANCE
+                  </span>
+                </div>
+                
+                <h4 className="text-md font-bold text-white mb-1 leading-tight">
+                  Warehouse Equipment Financing - Up to $2M Available
+                </h4>
+                
+                <div className="flex items-center text-white text-xs space-x-3">
+                  <span>• Forklifts & Material Handling</span>
+                  <span>• Racking Systems</span>
+                  <span>• Automation Equipment</span>
+                </div>
+              </div>
+
+              <div className="flex-shrink-0">
+                <div className="bg-white rounded-lg p-3 text-center min-w-[120px]">
+                  <div className="text-lg font-bold text-orange-600 mb-1">Up to $2M</div>
+                  <button 
+                    className="bg-orange-500 text-white px-3 py-2 rounded-md font-semibold hover:bg-orange-600 transition-all text-sm w-full"
+                    onClick={() => toast.success('Equipment financing inquiry sent!')}
+                  >
+                    Get Quote →
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* Insurance Ad */}
+            <div className="flex items-center justify-between bg-white bg-opacity-10 rounded-lg p-3">
+              <div className="flex-1 pr-4">
+                <div className="flex items-center mb-2">
+                  <div className="bg-blue-500 rounded-full p-1.5 mr-2">
+                    <Building className="h-4 w-4 text-white" />
+                  </div>
+                  <span className="bg-blue-400 text-blue-900 text-xs font-bold px-2 py-1 rounded-full">
+                    INSURANCE
+                  </span>
+                </div>
+                
+                <h4 className="text-md font-bold text-white mb-1 leading-tight">
+                  3PL Commercial Insurance - Save up to 30% on premiums
+                </h4>
+                
+                <div className="flex items-center text-white text-xs space-x-3">
+                  <span>• Cargo Coverage</span>
+                  <span>• Liability Protection</span>
+                  <span>• Cyber Security</span>
+                </div>
+              </div>
+
+              <div className="flex-shrink-0">
+                <div className="bg-white rounded-lg p-3 text-center min-w-[120px]">
+                  <div className="text-lg font-bold text-blue-600 mb-1">Save 30%</div>
+                  <button 
+                    className="bg-blue-500 text-white px-3 py-2 rounded-md font-semibold hover:bg-blue-600 transition-all text-sm w-full"
+                    onClick={() => toast.success('Insurance quote requested!')}
+                  >
+                    Get Quote →
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* Technology Solutions Ad */}
+            <div className="flex items-center justify-between bg-white bg-opacity-10 rounded-lg p-3">
+              <div className="flex-1 pr-4">
+                <div className="flex items-center mb-2">
+                  <div className="bg-green-500 rounded-full p-1.5 mr-2">
+                    <TrendingUp className="h-4 w-4 text-white" />
+                  </div>
+                  <span className="bg-green-400 text-green-900 text-xs font-bold px-2 py-1 rounded-full">
+                    WMS SOFTWARE
+                  </span>
+                </div>
+                
+                <h4 className="text-md font-bold text-white mb-1 leading-tight">
+                  Advanced WMS Solutions - Free 30-day trial
+                </h4>
+                
+                <div className="flex items-center text-white text-xs space-x-3">
+                  <span>• Real-time Tracking</span>
+                  <span>• Inventory Management</span>
+                  <span>• Analytics Dashboard</span>
+                </div>
+              </div>
+
+              <div className="flex-shrink-0">
+                <div className="bg-white rounded-lg p-3 text-center min-w-[120px]">
+                  <div className="text-lg font-bold text-green-600 mb-1">Free Trial</div>
+                  <button 
+                    className="bg-green-500 text-white px-3 py-2 rounded-md font-semibold hover:bg-green-600 transition-all text-sm w-full"
+                    onClick={() => toast.success('WMS trial activated!')}
+                  >
+                    Start Trial →
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* Terms and Stripe Branding */}
+            <div className="flex items-center justify-between text-xs text-white opacity-75 pt-2 border-t border-white border-opacity-20">
+              <span>*Terms and conditions apply</span>
+              <div className="flex items-center">
+                <span className="mr-2">Powered by</span>
+                <div className="bg-white text-purple-600 px-2 py-1 rounded text-xs font-semibold">
+                  stripe
+                </div>
               </div>
             </div>
           </div>
