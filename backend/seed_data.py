@@ -615,14 +615,19 @@ def main():
     seed_users()
     three_pls = seed_3pls()
     warehouses = seed_warehouses(three_pls)
-    seed_leases(warehouses)
+    leases = seed_leases(warehouses)
     seed_deals(three_pls)
     seed_shipper_leads()
+    seed_industry_news()
+    seed_action_items(leases)
     
     print("\n🎉 Database seeding completed successfully!")
     print("\nDemo accounts:")
     print("Admin: admin@growe.com / admin123")
     print("3PL Partner: partner@logistics.com / partner123")
+    print("\nNew features:")
+    print("- Industry News API: /api/industry-news")
+    print("- Action Items API: /api/leases/{lease_id}/action-items")
 
 if __name__ == "__main__":
     main()
