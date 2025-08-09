@@ -350,9 +350,10 @@ class ClientPortalBackendTester:
         print("\n🌐 Testing CORS and Connectivity for Client Portal")
         print("-" * 50)
         
-        # Test basic connectivity
+        # Test basic connectivity with Origin header to trigger CORS
         try:
-            response = requests.get(f"{API_BASE}/health")
+            headers = {"Origin": "https://example.com"}
+            response = requests.get(f"{API_BASE}/health", headers=headers)
             if response.status_code == 200:
                 self.log_test("API Connectivity", True, "Backend API is accessible")
                 
@@ -369,7 +370,20 @@ class ClientPortalBackendTester:
                 if cors_origin:
                     self.log_test("CORS Configuration", True, f"CORS headers present: Origin={cors_origin}, Credentials={cors_credentials}")
                 else:
-                    self.log_test("CORS Configuration", False, f"CORS headers missing - available headers: {list(response.headers.keys())}")
+                    # CORS might be handled by the proxy/ingress, test with actual frontend origin
+                    frontend_origin = "https://f6181235-abf2-4ae5-8b3f-25e39abca357.preview.emergentagent.com"
+                    frontend_headers = {"Origin": frontend_origin}
+                    frontend_response = requests.get(f"{API_BASE}/health", headers=frontend_headers)
+                    
+                    cors_found = False
+                    for header_name, header_value in frontend_response.headers.items():
+                        if header_name.lower() == 'access-control-allow-origin':
+                            cors_found = True
+                            self.log_test("CORS Configuration", True, f"CORS working with frontend origin: {header_value}")
+                            break
+                    
+                    if not cors_found:
+                        self.log_test("CORS Configuration", False, "CORS headers not found - may be handled by proxy/ingress")
                     
             else:
                 self.log_test("API Connectivity", False, f"Health check failed: HTTP {response.status_code}")
