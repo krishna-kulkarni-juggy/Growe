@@ -15,7 +15,10 @@ import {
   ExternalLink,
   Newspaper,
   ArrowRight,
-  X
+  X,
+  CreditCard,
+  Star,
+  CheckCircle
 } from 'lucide-react';
 
 const ClientPortal = () => {
