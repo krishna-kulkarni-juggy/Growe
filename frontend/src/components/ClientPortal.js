@@ -605,7 +605,7 @@ The automation revolution is not just about replacing human workers—it's about
 
         {/* Digital Advertisement Section */}
         <div className="bg-gradient-to-r from-blue-600 to-purple-700 rounded-lg shadow-lg mb-6 overflow-hidden">
-          <div className="relative p-6">
+          <div className="relative p-4">
             {/* Background Pattern */}
             <div className="absolute inset-0 opacity-10">
               <svg className="w-full h-full" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
@@ -620,10 +620,10 @@ The automation revolution is not just about replacing human workers—it's about
 
             <div className="relative flex items-center justify-between">
               {/* Ad Content */}
-              <div className="flex-1">
-                <div className="flex items-center mb-3">
-                  <div className="bg-white bg-opacity-20 rounded-full p-2 mr-3">
-                    <CreditCard className="h-6 w-6 text-white" />
+              <div className="flex-1 pr-4">
+                <div className="flex items-center mb-2">
+                  <div className="bg-white bg-opacity-20 rounded-full p-1.5 mr-2">
+                    <CreditCard className="h-4 w-4 text-white" />
                   </div>
                   <div className="flex items-center space-x-2">
                     <span className="bg-yellow-400 text-yellow-900 text-xs font-bold px-2 py-1 rounded-full">
@@ -633,30 +633,26 @@ The automation revolution is not just about replacing human workers—it's about
                       {[1, 2, 3, 4, 5].map((star) => (
                         <Star key={star} className="h-3 w-3 text-yellow-400 fill-current" />
                       ))}
-                      <span className="text-white text-xs ml-1">5.0 Rating</span>
+                      <span className="text-white text-xs ml-1">5.0</span>
                     </div>
                   </div>
                 </div>
                 
-                <h3 className="text-xl font-bold text-white mb-2">
+                <h3 className="text-lg font-bold text-white mb-2 leading-tight">
                   You are prequalified for a $500K SBA Working capital loan from Stripe*
                 </h3>
                 
-                <p className="text-blue-100 text-sm mb-4">
-                  Fast approval • Competitive rates • No collateral required • Funds in 2-3 business days
-                </p>
-                
-                <div className="flex items-center text-white text-sm space-x-4 mb-4">
+                <div className="flex items-center text-white text-xs space-x-4 mb-2">
                   <div className="flex items-center">
-                    <CheckCircle className="h-4 w-4 mr-1" />
+                    <CheckCircle className="h-3 w-3 mr-1" />
                     No personal guarantee
                   </div>
                   <div className="flex items-center">
-                    <CheckCircle className="h-4 w-4 mr-1" />
+                    <CheckCircle className="h-3 w-3 mr-1" />
                     Use for any business purpose
                   </div>
                   <div className="flex items-center">
-                    <CheckCircle className="h-4 w-4 mr-1" />
+                    <CheckCircle className="h-3 w-3 mr-1" />
                     Build business credit
                   </div>
                 </div>
@@ -667,38 +663,36 @@ The automation revolution is not just about replacing human workers—it's about
               </div>
 
               {/* Call-to-Action */}
-              <div className="ml-6">
-                <div className="text-center">
-                  <div className="bg-white rounded-lg p-4 shadow-lg">
-                    <div className="text-3xl font-bold text-purple-600 mb-1">
-                      $500,000
-                    </div>
-                    <div className="text-sm text-gray-600 mb-3">
-                      Available Now
-                    </div>
-                    <button 
-                      className="bg-gradient-to-r from-green-500 to-green-600 text-white px-6 py-3 rounded-lg font-semibold hover:from-green-600 hover:to-green-700 transition-all transform hover:scale-105 shadow-lg"
-                      onClick={() => {
-                        toast.success('Redirecting to Stripe Capital application...');
-                        // In a real implementation, this would redirect to Stripe's application page
-                        window.open('https://stripe.com/capital', '_blank');
-                      }}
-                    >
-                      Apply Now
-                      <ArrowRight className="h-4 w-4 ml-2 inline" />
-                    </button>
-                    <p className="text-xs text-gray-500 mt-2">
-                      No impact to credit score
-                    </p>
+              <div className="flex-shrink-0">
+                <div className="bg-white rounded-lg p-3 shadow-lg text-center min-w-[140px]">
+                  <div className="text-2xl font-bold text-purple-600 mb-1">
+                    $500K
                   </div>
+                  <div className="text-xs text-gray-600 mb-2">
+                    Available Now
+                  </div>
+                  <button 
+                    className="bg-gradient-to-r from-green-500 to-green-600 text-white px-4 py-2 rounded-md font-semibold hover:from-green-600 hover:to-green-700 transition-all transform hover:scale-105 shadow-md text-sm w-full"
+                    onClick={() => {
+                      toast.success('Redirecting to Stripe Capital application...');
+                      // In a real implementation, this would redirect to Stripe's application page
+                      window.open('https://stripe.com/capital', '_blank');
+                    }}
+                  >
+                    Apply Now
+                    <ArrowRight className="h-3 w-3 ml-1 inline" />
+                  </button>
+                  <p className="text-xs text-gray-500 mt-1">
+                    No credit impact
+                  </p>
                 </div>
               </div>
             </div>
 
             {/* Stripe Branding */}
-            <div className="absolute bottom-2 right-4 flex items-center text-white text-xs opacity-75">
-              <span className="mr-2">Powered by</span>
-              <div className="bg-white text-purple-600 px-2 py-1 rounded font-semibold">
+            <div className="absolute bottom-1 right-3 flex items-center text-white text-xs opacity-75">
+              <span className="mr-1">Powered by</span>
+              <div className="bg-white text-purple-600 px-1.5 py-0.5 rounded text-xs font-semibold">
                 stripe
               </div>
             </div>
