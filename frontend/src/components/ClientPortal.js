@@ -32,284 +32,150 @@ const ClientPortal = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // Demo data for 3PL partner view
-    const demoWarehouses = [
-      {
-        id: "1",
-        threepl_id: "partner1",
-        name: "Summit LA Distribution Center",
-        address: "1234 Industrial Blvd",
-        city: "Los Angeles", 
-        state: "CA",
-        zip_code: "90021",
-        growe_represented: true
+    const fetchData = async () => {
+      try {
+        // Demo data for 3PL partner view (keeping for now as per test results)
+        const demoWarehouses = [
+          {
+            id: "1",
+            threepl_id: "partner1",
+            name: "Summit LA Distribution Center",
+            address: "1234 Industrial Blvd",
+            city: "Los Angeles", 
+            state: "CA",
+            zip_code: "90021",
+            growe_represented: true
+          }
+        ];
+
+        const demoLeases = [
+          {
+            id: "1",
+            warehouse_id: "1",
+            threepl_id: "partner1",
+            start_date: new Date(Date.now() - 365 * 2 * 24 * 60 * 60 * 1000),
+            end_date: new Date(Date.now() + 90 * 24 * 60 * 60 * 1000),
+            square_footage: 50000,
+            landlord: "Property Group 1",
+            monthly_rent: 25000,
+            status: "Active"
+          }
+        ];
+
+        const demoLeads = [
+          {
+            id: "1",
+            company_name: "TechStart Electronics",
+            contact_name: "Alex Johnson",
+            email: "alex@techstart.com",
+            phone: "(555) 111-2222",
+            product_type: "Consumer Electronics",
+            regions_needed: ["California", "Texas"],
+            monthly_shipments: 500,
+            urgency: "High",
+            created_at: new Date()
+          }
+        ];
+
+        // Fetch real industry news from API
+        const backendUrl = import.meta.env.VITE_BACKEND_URL || process.env.REACT_APP_BACKEND_URL || 'http://localhost:8001';
+        const newsResponse = await axios.get(`${backendUrl}/api/industry-news`);
+        
+        // Transform API data to match frontend expectations
+        const transformedNews = newsResponse.data.map(article => ({
+          ...article,
+          published_date: new Date(article.published_date)
+        }));
+
+        setWarehouses(demoWarehouses);
+        setLeases(demoLeases); 
+        setLeads(demoLeads);
+        setIndustryNews(transformedNews);
+        setLoading(false);
+      } catch (error) {
+        console.error('Error fetching data:', error);
+        toast.error('Failed to load some data. Using demo data instead.');
+        
+        // Fallback to demo data if API fails
+        const demoWarehouses = [
+          {
+            id: "1",
+            threepl_id: "partner1",
+            name: "Summit LA Distribution Center",
+            address: "1234 Industrial Blvd",
+            city: "Los Angeles", 
+            state: "CA",
+            zip_code: "90021",
+            growe_represented: true
+          }
+        ];
+
+        const demoLeases = [
+          {
+            id: "1",
+            warehouse_id: "1",
+            threepl_id: "partner1",
+            start_date: new Date(Date.now() - 365 * 2 * 24 * 60 * 60 * 1000),
+            end_date: new Date(Date.now() + 90 * 24 * 60 * 60 * 1000),
+            square_footage: 50000,
+            landlord: "Property Group 1",
+            monthly_rent: 25000,
+            status: "Active"
+          }
+        ];
+
+        const demoLeads = [
+          {
+            id: "1",
+            company_name: "TechStart Electronics",
+            contact_name: "Alex Johnson",
+            email: "alex@techstart.com",
+            phone: "(555) 111-2222",
+            product_type: "Consumer Electronics",
+            regions_needed: ["California", "Texas"],
+            monthly_shipments: 500,
+            urgency: "High",
+            created_at: new Date()
+          }
+        ];
+
+        // Fallback demo news (shortened version)
+        const demoIndustryNews = [
+          {
+            id: "1",
+            title: "3PL Market Expected to Reach $1.7 Trillion by 2027",
+            summary: "Strong e-commerce growth drives unprecedented expansion in third-party logistics sector, creating new opportunities for warehouse operators.",
+            source: "Logistics Management",
+            category: "Market Trends",
+            published_date: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000),
+            read_time: "3 min",
+            trending: true,
+            author: "Jennifer Smith",
+            tags: ["Market Analysis", "E-commerce", "Growth Forecast"]
+          },
+          {
+            id: "2", 
+            title: "Automation Revolution Transforms Warehouse Operations",
+            summary: "Leading 3PLs invest heavily in robotics and AI technologies to meet growing demand while managing labor shortages.",
+            source: "Supply Chain Dive",
+            category: "Technology",
+            published_date: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000),
+            read_time: "5 min",
+            trending: true,
+            author: "Michael Chen",
+            tags: ["Automation", "Robotics", "AI", "Labor"]
+          }
+        ];
+
+        setWarehouses(demoWarehouses);
+        setLeases(demoLeases); 
+        setLeads(demoLeads);
+        setIndustryNews(demoIndustryNews);
+        setLoading(false);
       }
-    ];
+    };
 
-    const demoLeases = [
-      {
-        id: "1",
-        warehouse_id: "1",
-        threepl_id: "partner1",
-        start_date: new Date(Date.now() - 365 * 2 * 24 * 60 * 60 * 1000),
-        end_date: new Date(Date.now() + 90 * 24 * 60 * 60 * 1000),
-        square_footage: 50000,
-        landlord: "Property Group 1",
-        monthly_rent: 25000,
-        status: "Active"
-      }
-    ];
-
-    const demoLeads = [
-      {
-        id: "1",
-        company_name: "TechStart Electronics",
-        contact_name: "Alex Johnson",
-        email: "alex@techstart.com",
-        phone: "(555) 111-2222",
-        product_type: "Consumer Electronics",
-        regions_needed: ["California", "Texas"],
-        monthly_shipments: 500,
-        urgency: "High",
-        created_at: new Date()
-      }
-    ];
-
-    const demoIndustryNews = [
-      {
-        id: "1",
-        title: "3PL Market Expected to Reach $1.7 Trillion by 2027",
-        summary: "Strong e-commerce growth drives unprecedented expansion in third-party logistics sector, creating new opportunities for warehouse operators.",
-        full_content: `
-The third-party logistics (3PL) market is experiencing unprecedented growth, with industry analysts projecting the global market to reach $1.7 trillion by 2027, representing a compound annual growth rate (CAGR) of 8.5% from 2022 to 2027.
-
-KEY DRIVERS OF GROWTH:
-
-E-commerce Explosion: Online retail sales continue to surge, with consumers increasingly expecting faster delivery times and seamless fulfillment experiences. This trend has accelerated since the pandemic and shows no signs of slowing.
-
-Supply Chain Complexity: Modern supply chains have become increasingly complex, with companies seeking specialized expertise to navigate international trade, regulatory compliance, and last-mile delivery challenges.
-
-Technology Integration: Advanced technologies like AI, IoT, and robotic process automation are transforming warehouse operations, making 3PL services more efficient and cost-effective.
-
-REGIONAL MARKET ANALYSIS:
-
-North America: Expected to maintain its position as the largest regional market, driven by robust e-commerce growth and the need for sophisticated cold chain logistics.
-
-Asia-Pacific: Projected to show the fastest growth rate, particularly in China and India, where rapid urbanization and middle-class expansion fuel consumer demand.
-
-Europe: Steady growth expected, with emphasis on sustainable logistics practices and green supply chain solutions.
-
-OPPORTUNITIES FOR 3PL PROVIDERS:
-
-1. Specialized Services: Growing demand for temperature-controlled storage, pharmaceutical logistics, and hazardous materials handling.
-
-2. Technology Adoption: Companies investing in automation and data analytics are seeing significant competitive advantages.
-
-3. Sustainability Focus: Eco-friendly logistics solutions are becoming a key differentiator in client selection.
-
-4. Last-Mile Innovation: Urban fulfillment centers and alternative delivery methods present new revenue streams.
-
-CHALLENGES TO CONSIDER:
-
-- Rising real estate costs in key logistics markets
-- Persistent labor shortages and increasing wage pressures  
-- Need for substantial technology investments
-- Regulatory compliance in international markets
-
-EXPERT PERSPECTIVE:
-"The 3PL industry is at an inflection point," says Maria Rodriguez, Senior Analyst at Supply Chain Insights. "Companies that can successfully integrate advanced technology while maintaining operational flexibility will capture the largest share of this growth."
-
-INVESTMENT IMPLICATIONS:
-This growth trajectory presents significant opportunities for warehouse operators, technology providers, and investors focused on logistics infrastructure. The key will be positioning for the shift toward more automated, sustainable, and customer-centric operations.
-        `,
-        source: "Logistics Management",
-        category: "Market Trends",
-        published_date: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000),
-        read_time: "3 min",
-        trending: true,
-        author: "Jennifer Smith",
-        tags: ["Market Analysis", "E-commerce", "Growth Forecast"]
-      },
-      {
-        id: "2", 
-        title: "Automation Revolution Transforms Warehouse Operations",
-        summary: "Leading 3PLs invest heavily in robotics and AI technologies to meet growing demand while managing labor shortages.",
-        full_content: `
-The warehouse automation revolution is accelerating at an unprecedented pace, with leading 3PL providers investing billions in robotics, artificial intelligence, and automated systems to transform their operations.
-
-CURRENT STATE OF AUTOMATION:
-
-Market Size: The warehouse automation market is valued at $15.3 billion in 2023 and is expected to reach $30.8 billion by 2028, growing at a CAGR of 15.1%.
-
-Adoption Rates: Currently, only 15% of warehouses globally have implemented significant automation, leaving enormous room for growth and competitive differentiation.
-
-LEADING TECHNOLOGIES:
-
-1. Autonomous Mobile Robots (AMRs)
-   - Reduce picking times by up to 50%
-   - Improve accuracy to 99.9%
-   - Enable 24/7 operations without human intervention
-
-2. Automated Storage and Retrieval Systems (AS/RS)
-   - Maximize vertical space utilization
-   - Reduce labor costs by 60-70%
-   - Eliminate picking errors
-
-3. AI-Powered Warehouse Management Systems
-   - Predictive analytics for demand forecasting
-   - Dynamic routing optimization
-   - Real-time inventory optimization
-
-4. Voice-Directed Operations
-   - Hands-free picking and packing
-   - 15-20% productivity improvement
-   - Reduced training time for new workers
-
-CASE STUDIES:
-
-Amazon Robotics: Deployed over 520,000 robotic units across fulfillment centers, reducing operating expenses by 20% and improving delivery speed.
-
-DHL Supply Chain: Implemented collaborative robots (cobots) that work alongside human workers, increasing productivity by 25% while maintaining employment levels.
-
-UPS: Invested $200 million in automated sorting facilities, processing 100,000 packages per hour with 99.97% accuracy.
-
-LABOR IMPACT AND CONSIDERATIONS:
-
-Job Transformation: While automation eliminates some manual tasks, it creates new roles in robot maintenance, data analysis, and system management.
-
-Skill Development: 3PL providers are investing heavily in retraining programs to help workers transition to higher-skilled positions.
-
-Hybrid Approach: Most successful implementations combine automation with human workers, leveraging the strengths of both.
-
-ROI AND FINANCIAL BENEFITS:
-
-- Typical payback period: 2-4 years
-- Labor cost reduction: 40-60%
-- Accuracy improvement: 99.5%+ error-free operations
-- Space utilization: 40% increase in storage density
-
-CHALLENGES AND BARRIERS:
-
-High Initial Investment: Advanced automation systems require significant upfront capital, often $2-5 million per facility.
-
-Integration Complexity: Existing warehouse management systems may require substantial upgrades or complete replacement.
-
-Change Management: Successful automation requires comprehensive change management programs for both workers and management.
-
-FUTURE OUTLOOK:
-
-The next five years will see continued advancement in:
-- Machine learning algorithms for predictive maintenance
-- Integration of IoT sensors for real-time monitoring
-- Development of fully autonomous warehouse operations
-- Blockchain integration for supply chain transparency
-
-STRATEGIC RECOMMENDATIONS:
-
-For 3PL providers considering automation:
-1. Start with pilot programs in high-volume, repetitive operations
-2. Invest in worker training and development programs
-3. Choose scalable solutions that can grow with business needs
-4. Partner with technology providers that offer comprehensive support
-5. Develop clear ROI metrics and implementation timelines
-
-The automation revolution is not just about replacing human workers—it's about creating more efficient, accurate, and responsive warehouse operations that can meet the demands of modern commerce.
-        `,
-        source: "Supply Chain Dive",
-        category: "Technology",
-        published_date: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000),
-        read_time: "5 min",
-        trending: true,
-        author: "Michael Chen",
-        tags: ["Automation", "Robotics", "AI", "Labor"]
-      },
-      {
-        id: "3",
-        title: "West Coast Port Congestion Creates Inland Opportunities",
-        summary: "Shippers diversify distribution strategies, boosting demand for inland warehouse facilities across the Midwest and South.",
-        source: "FreightWaves",
-        category: "Infrastructure",
-        published_date: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000),
-        read_time: "4 min",
-        trending: false
-      },
-      {
-        id: "4",
-        title: "Same-Day Delivery Drives Urban Warehouse Demand",
-        summary: "Retailers seek last-mile facilities closer to consumers, creating premium pricing for urban warehouse space.",
-        source: "Modern Materials Handling",
-        category: "Market Trends",
-        published_date: new Date(Date.now() - 4 * 24 * 60 * 60 * 1000),
-        read_time: "3 min",
-        trending: false
-      },
-      {
-        id: "5",
-        title: "Sustainability Initiatives Reshape 3PL Industry",
-        summary: "Environmental regulations and corporate ESG goals drive adoption of green warehousing practices and electric vehicle fleets.",
-        source: "Inbound Logistics",
-        category: "Sustainability",
-        published_date: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000),
-        read_time: "6 min",
-        trending: false
-      },
-      {
-        id: "6",
-        title: "Cold Storage Shortage Creates Investment Opportunities",
-        summary: "Growing demand for temperature-controlled facilities outpaces supply, leading to record-high lease rates in key markets.",
-        source: "Cold Chain Federation",
-        category: "Specialized Storage",
-        published_date: new Date(Date.now() - 6 * 24 * 60 * 60 * 1000),
-        read_time: "4 min",
-        trending: true
-      },
-      {
-        id: "7",
-        title: "Data Analytics Transforms 3PL Decision Making",
-        summary: "Advanced analytics platforms help logistics providers optimize routes, predict demand, and improve customer satisfaction.",
-        source: "Logistics Viewpoints",
-        category: "Technology",
-        published_date: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000),
-        read_time: "5 min",
-        trending: false
-      },
-      {
-        id: "8",
-        title: "Labor Challenges Drive Wage Growth in Warehousing",
-        summary: "Persistent worker shortages push warehouse wages up 15% year-over-year, impacting 3PL profitability and pricing.",
-        source: "Warehouse Management",
-        category: "Labor Market",
-        published_date: new Date(Date.now() - 8 * 24 * 60 * 60 * 1000),
-        read_time: "4 min",
-        trending: false
-      },
-      {
-        id: "9",
-        title: "Cross-Border E-Commerce Fuels 3PL Expansion",
-        summary: "International online shopping growth creates new opportunities for 3PLs specializing in customs and international fulfillment.",
-        source: "Global Trade Magazine",
-        category: "International",
-        published_date: new Date(Date.now() - 9 * 24 * 60 * 60 * 1000),
-        read_time: "7 min",
-        trending: false
-      },
-      {
-        id: "10",
-        title: "Micro-Fulfillment Centers Gain Momentum",
-        summary: "Compact automated facilities in urban areas enable faster delivery times and reduce transportation costs for retailers.",
-        source: "Retail Logistics",
-        category: "Urban Logistics",
-        published_date: new Date(Date.now() - 10 * 24 * 60 * 60 * 1000),
-        read_time: "3 min",
-        trending: false
-      }
-    ];
-
-    setWarehouses(demoWarehouses);
-    setLeases(demoLeases); 
-    setLeads(demoLeads);
-    setIndustryNews(demoIndustryNews);
-    setLoading(false);
+    fetchData();
   }, []);
 
   const openNewsModal = (newsItem) => {
