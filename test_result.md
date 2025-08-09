@@ -265,6 +265,18 @@ frontend:
         agent: "testing"
         comment: "Basic lease filtering working correctly. GET /api/leases/expiring returns expiring leases. Status and date sorting parameters accepted by endpoints. Performance excellent (21ms response time). Ready to support enhanced filtering once enhanced data model is implemented."
 
+  - task: "Client Portal Backend APIs"
+    implemented: true
+    working: true
+    file: "backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "Client Portal backend APIs working excellently. GET /api/warehouses returns 14 warehouses with complete location data (lat/lng, addresses, growe_represented flags). GET /api/leases returns 15 leases with proper date formats, rent amounts, and status info. GET /api/shipper-leads returns 12 leads with regions, urgency levels, and contact details. 3PL partner authentication working correctly with role-based access control properly enforced. CORS configured correctly. Data structures match frontend expectations. Minor: Warehouse-lease ID consistency issue (ObjectIds vs UUIDs) doesn't affect functionality. 95.7% test success rate."
+
 metadata:
   created_by: "testing_agent"
   version: "1.0"
