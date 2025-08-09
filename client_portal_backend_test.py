@@ -303,6 +303,9 @@ class ClientPortalBackendTester:
                 else:
                     response = requests.request(method, f"{API_BASE}{endpoint}", headers=partner_headers)
                     
+                # Debug: print response details
+                print(f"DEBUG: {method} {endpoint} -> {response.status_code}: {response.text[:100]}")
+                    
                 if response.status_code == 403:
                     self.log_test(f"Admin-Only {name}", True, f"3PL partner correctly denied {method} access to {endpoint}")
                 elif response.status_code == 422:
