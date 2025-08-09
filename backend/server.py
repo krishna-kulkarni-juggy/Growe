@@ -408,7 +408,8 @@ async def get_industry_news_by_id(news_id: str):
     if not article:
         raise HTTPException(status_code=404, detail="News article not found")
     
-    article["id"] = str(article["_id"]) if "_id" in article else article["id"]
+    if "id" not in article:
+        article["id"] = str(article["_id"])
     if "_id" in article:
         del article["_id"]
     return article
