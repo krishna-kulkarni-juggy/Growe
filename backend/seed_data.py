@@ -634,6 +634,7 @@ def main():
     print("\nDemo accounts:")
     print("Admin: admin@growe.com / admin123")
     print("3PL Partner: partner@logistics.com / partner123")
+    print("Shipper: shipper@techstart.com / shipper123")
     print("\nNew features:")
     print("- Industry News API: /api/industry-news")
     print("- Action Items API: /api/leases/{lease_id}/action-items")
