@@ -271,7 +271,7 @@ frontend:
         agent: "testing"
         comment: "Basic lease filtering working correctly. GET /api/leases/expiring returns expiring leases. Status and date sorting parameters accepted by endpoints. Performance excellent (21ms response time). Ready to support enhanced filtering once enhanced data model is implemented."
 
-  - task: "Client Portal Backend APIs"
+  - task: "3PL Client Portal Backend APIs"
     implemented: true
     working: true
     file: "backend/server.py"
