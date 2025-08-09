@@ -148,7 +148,7 @@ const Dashboard = () => {
       {/* Quick Navigation */}
       <div className="mb-8">
         <h2 className="text-lg font-semibold text-gray-900 mb-4">Quick Navigation</h2>
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7 gap-4">
           {[
             { name: 'Dashboard', href: '/dashboard', icon: '📊', current: true },
             { name: 'CRM System', href: '/crm', icon: '🏢' },
