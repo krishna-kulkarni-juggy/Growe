@@ -201,6 +201,9 @@ frontend:
       - working: true
         agent: "testing"
         comment: "3PL Partner Portal loads successfully with all 3 sections visible (Your Warehouse Locations, Lease Information, Leads Delivered by Growe). Role-based content display works correctly for partner users."
+      - working: true
+        agent: "main"
+        comment: "COMPLETED: Digital Advertisement section enhanced with 4 relevant ads for 3PL partners - SBA Working Capital Loan ($500K), Equipment Financing (Up to $2M), Commercial Insurance (Save 30%), and WMS Software (Free Trial). Ad section properly sized at 948px height with professional gradient design. All ads display correctly with functional buttons and proper spacing. No blank areas detected."
 
   - task: "Google Maps Backend Support"
     implemented: true
