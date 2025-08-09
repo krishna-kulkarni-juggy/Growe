@@ -363,6 +363,252 @@ def seed_shipper_leads():
     db.shipper_leads.insert_many(leads)
     print("✅ Shipper leads seeded")
 
+def seed_industry_news():
+    """Seed industry news articles"""
+    news_articles = [
+        {
+            "id": str(uuid.uuid4()),
+            "title": "3PL Market Expected to Reach $1.7 Trillion by 2027",
+            "summary": "Strong e-commerce growth drives unprecedented expansion in third-party logistics sector, creating new opportunities for warehouse operators.",
+            "full_content": """The third-party logistics (3PL) market is experiencing unprecedented growth, with industry analysts projecting the global market to reach $1.7 trillion by 2027, representing a compound annual growth rate (CAGR) of 8.5% from 2022 to 2027.
+
+KEY DRIVERS OF GROWTH:
+
+E-commerce Explosion: Online retail sales continue to surge, with consumers increasingly expecting faster delivery times and seamless fulfillment experiences. This trend has accelerated since the pandemic and shows no signs of slowing.
+
+Supply Chain Complexity: Modern supply chains have become increasingly complex, with companies seeking specialized expertise to navigate international trade, regulatory compliance, and last-mile delivery challenges.
+
+Technology Integration: Advanced technologies like AI, IoT, and robotic process automation are transforming warehouse operations, making 3PL services more efficient and cost-effective.
+
+REGIONAL MARKET ANALYSIS:
+
+North America: Expected to maintain its position as the largest regional market, driven by robust e-commerce growth and the need for sophisticated cold chain logistics.
+
+Asia-Pacific: Projected to show the fastest growth rate, particularly in China and India, where rapid urbanization and middle-class expansion fuel consumer demand.
+
+Europe: Steady growth expected, with emphasis on sustainable logistics practices and green supply chain solutions.
+
+OPPORTUNITIES FOR 3PL PROVIDERS:
+
+1. Specialized Services: Growing demand for temperature-controlled storage, pharmaceutical logistics, and hazardous materials handling.
+
+2. Technology Adoption: Companies investing in automation and data analytics are seeing significant competitive advantages.
+
+3. Sustainability Focus: Eco-friendly logistics solutions are becoming a key differentiator in client selection.
+
+4. Last-Mile Innovation: Urban fulfillment centers and alternative delivery methods present new revenue streams.
+
+CHALLENGES TO CONSIDER:
+
+- Rising real estate costs in key logistics markets
+- Persistent labor shortages and increasing wage pressures  
+- Need for substantial technology investments
+- Regulatory compliance in international markets
+
+EXPERT PERSPECTIVE:
+"The 3PL industry is at an inflection point," says Maria Rodriguez, Senior Analyst at Supply Chain Insights. "Companies that can successfully integrate advanced technology while maintaining operational flexibility will capture the largest share of this growth."
+
+INVESTMENT IMPLICATIONS:
+This growth trajectory presents significant opportunities for warehouse operators, technology providers, and investors focused on logistics infrastructure. The key will be positioning for the shift toward more automated, sustainable, and customer-centric operations.""",
+            "source": "Logistics Management",
+            "category": "Market Trends",
+            "published_date": datetime.now() - timedelta(days=1),
+            "read_time": "3 min",
+            "trending": True,
+            "author": "Jennifer Smith",
+            "tags": ["Market Analysis", "E-commerce", "Growth Forecast"],
+            "created_at": datetime.now()
+        },
+        {
+            "id": str(uuid.uuid4()),
+            "title": "Automation Revolution Transforms Warehouse Operations",
+            "summary": "Leading 3PLs invest heavily in robotics and AI technologies to meet growing demand while managing labor shortages.",
+            "full_content": """The warehouse automation revolution is accelerating at an unprecedented pace, with leading 3PL providers investing billions in robotics, artificial intelligence, and automated systems to transform their operations.
+
+CURRENT STATE OF AUTOMATION:
+
+Market Size: The warehouse automation market is valued at $15.3 billion in 2023 and is expected to reach $30.8 billion by 2028, growing at a CAGR of 15.1%.
+
+Adoption Rates: Currently, only 15% of warehouses globally have implemented significant automation, leaving enormous room for growth and competitive differentiation.
+
+LEADING TECHNOLOGIES:
+
+1. Autonomous Mobile Robots (AMRs)
+   - Reduce picking times by up to 50%
+   - Improve accuracy to 99.9%
+   - Enable 24/7 operations without human intervention
+
+2. Automated Storage and Retrieval Systems (AS/RS)
+   - Maximize vertical space utilization
+   - Reduce labor costs by 60-70%
+   - Eliminate picking errors
+
+3. AI-Powered Warehouse Management Systems
+   - Predictive analytics for demand forecasting
+   - Dynamic routing optimization
+   - Real-time inventory optimization
+
+4. Voice-Directed Operations
+   - Hands-free picking and packing
+   - 15-20% productivity improvement
+   - Reduced training time for new workers
+
+The automation revolution is not just about replacing human workers—it's about creating more efficient, accurate, and responsive warehouse operations that can meet the demands of modern commerce.""",
+            "source": "Supply Chain Dive",
+            "category": "Technology",
+            "published_date": datetime.now() - timedelta(days=2),
+            "read_time": "5 min",
+            "trending": True,
+            "author": "Michael Chen",
+            "tags": ["Automation", "Robotics", "AI", "Labor"],
+            "created_at": datetime.now()
+        },
+        {
+            "id": str(uuid.uuid4()),
+            "title": "West Coast Port Congestion Creates Inland Opportunities",
+            "summary": "Shippers diversify distribution strategies, boosting demand for inland warehouse facilities across the Midwest and South.",
+            "full_content": "Extended port congestion at major West Coast facilities is driving shippers to seek alternative distribution strategies, creating significant opportunities for inland 3PL providers across the Midwest and Southern United States.",
+            "source": "FreightWaves",
+            "category": "Infrastructure",
+            "published_date": datetime.now() - timedelta(days=3),
+            "read_time": "4 min",
+            "trending": False,
+            "author": "David Wilson",
+            "tags": ["Ports", "Infrastructure", "Regional Growth"],
+            "created_at": datetime.now()
+        },
+        {
+            "id": str(uuid.uuid4()),
+            "title": "Same-Day Delivery Drives Urban Warehouse Demand",
+            "summary": "Retailers seek last-mile facilities closer to consumers, creating premium pricing for urban warehouse space.",
+            "full_content": "The explosive growth in same-day and next-day delivery expectations is fundamentally reshaping warehouse location strategies, with retailers and 3PLs racing to secure urban fulfillment centers.",
+            "source": "Modern Materials Handling",
+            "category": "Market Trends",
+            "published_date": datetime.now() - timedelta(days=4),
+            "read_time": "3 min",
+            "trending": False,
+            "author": "Sarah Johnson",
+            "tags": ["Last Mile", "Urban Logistics", "E-commerce"],
+            "created_at": datetime.now()
+        },
+        {
+            "id": str(uuid.uuid4()),
+            "title": "Sustainability Initiatives Reshape 3PL Industry",
+            "summary": "Environmental regulations and corporate ESG goals drive adoption of green warehousing practices and electric vehicle fleets.",
+            "full_content": "Environmental sustainability is becoming a core differentiator in the 3PL industry, with providers investing heavily in green technologies, renewable energy, and carbon-neutral operations to meet client ESG requirements.",
+            "source": "Inbound Logistics",
+            "category": "Sustainability",
+            "published_date": datetime.now() - timedelta(days=5),
+            "read_time": "6 min",
+            "trending": False,
+            "author": "Maria Garcia",
+            "tags": ["ESG", "Green Logistics", "Sustainability"],
+            "created_at": datetime.now()
+        },
+        {
+            "id": str(uuid.uuid4()),
+            "title": "Cold Storage Shortage Creates Investment Opportunities",
+            "summary": "Growing demand for temperature-controlled facilities outpaces supply, leading to record-high lease rates in key markets.",
+            "full_content": "The cold storage sector is experiencing unprecedented demand driven by growth in fresh food e-commerce, pharmaceutical distribution, and meal kit services, creating significant investment opportunities.",
+            "source": "Cold Chain Federation",
+            "category": "Specialized Storage",
+            "published_date": datetime.now() - timedelta(days=6),
+            "read_time": "4 min",
+            "trending": True,
+            "author": "Robert Kim",
+            "tags": ["Cold Storage", "Investment", "Specialized Logistics"],
+            "created_at": datetime.now()
+        }
+    ]
+    
+    db.industry_news.delete_many({})
+    db.industry_news.insert_many(news_articles)
+    print("✅ Industry news seeded")
+
+def seed_action_items(leases):
+    """Seed action items for leases"""
+    action_items = []
+    
+    for i, lease in enumerate(leases[:3]):  # Add action items for first 3 leases
+        if i == 0:  # Expiring lease - high priority items
+            action_items.extend([
+                {
+                    "id": str(uuid.uuid4()),
+                    "lease_id": lease["id"],
+                    "title": "Renewal Negotiation Required",
+                    "description": "Lease expires in 90 days. Begin renewal negotiations with landlord.",
+                    "priority": "High",
+                    "status": "Pending",
+                    "due_date": datetime.now() + timedelta(days=30),
+                    "assigned_to": "admin@growe.com",
+                    "created_at": datetime.now()
+                },
+                {
+                    "id": str(uuid.uuid4()),
+                    "lease_id": lease["id"],
+                    "title": "Market Rate Analysis",
+                    "description": "Research current market rates for similar properties in the area to inform renewal negotiations.",
+                    "priority": "High",
+                    "status": "In Progress",
+                    "due_date": datetime.now() + timedelta(days=15),
+                    "assigned_to": "admin@growe.com",
+                    "created_at": datetime.now()
+                },
+                {
+                    "id": str(uuid.uuid4()),
+                    "lease_id": lease["id"],
+                    "title": "Property Inspection",
+                    "description": "Schedule comprehensive property inspection before renewal to identify any needed repairs or improvements.",
+                    "priority": "Medium",
+                    "status": "Pending",
+                    "due_date": datetime.now() + timedelta(days=45),
+                    "assigned_to": "admin@growe.com",
+                    "created_at": datetime.now()
+                }
+            ])
+        elif i == 1:  # Regular maintenance items
+            action_items.extend([
+                {
+                    "id": str(uuid.uuid4()),
+                    "lease_id": lease["id"],
+                    "title": "Annual Fire Safety Inspection",
+                    "description": "Schedule annual fire safety system inspection as required by lease terms.",
+                    "priority": "Medium",
+                    "status": "Pending",
+                    "due_date": datetime.now() + timedelta(days=60),
+                    "assigned_to": "admin@growe.com",
+                    "created_at": datetime.now()
+                },
+                {
+                    "id": str(uuid.uuid4()),
+                    "lease_id": lease["id"],
+                    "title": "Insurance Certificate Update",
+                    "description": "Submit updated insurance certificates to landlord before policy expiration.",
+                    "priority": "Low",
+                    "status": "Completed",
+                    "due_date": datetime.now() - timedelta(days=10),
+                    "assigned_to": "admin@growe.com",
+                    "completed_at": datetime.now() - timedelta(days=5),
+                    "created_at": datetime.now()
+                }
+            ])
+        elif i == 2:  # Future planning items
+            action_items.append({
+                "id": str(uuid.uuid4()),
+                "lease_id": lease["id"],
+                "title": "Expansion Feasibility Study",
+                "description": "Evaluate potential for expanding operations at this facility given growing client demand.",
+                "priority": "Low",
+                "status": "Pending",
+                "due_date": datetime.now() + timedelta(days=120),
+                "assigned_to": "admin@growe.com",
+                "created_at": datetime.now()
+            })
+    
+    db.action_items.delete_many({})
+    db.action_items.insert_many(action_items)
+    print("✅ Action items seeded")
+
 def main():
     print("🌱 Starting database seeding...")
     
