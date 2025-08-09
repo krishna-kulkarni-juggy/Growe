@@ -446,7 +446,7 @@ async def create_action_item(lease_id: str, action_item: ActionItem, current_use
     return ActionItem(**action_item_dict)
 
 @app.put("/api/action-items/{item_id}")
-async def update_action_item(item_id: str, action_item: ActionItem, current_user: dict = Depends(verify_token)):
+async def update_action_item(item_id: str, action_item: ActionItemUpdate, current_user: dict = Depends(verify_token)):
     """Update an action item"""
     action_item_dict = action_item.dict(exclude_unset=True)
     if action_item_dict.get("status") == "Completed" and "completed_at" not in action_item_dict:
