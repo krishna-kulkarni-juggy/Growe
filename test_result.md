@@ -292,12 +292,9 @@ metadata:
 test_plan:
   current_focus:
     - "Enhanced Lease Data Structure" # Backend model needs enhancement
-    - "Industry News API" # Missing backend endpoints
-    - "Lease Action Items API" # Missing action items management
   stuck_tasks:
     - "Navigation System" # Role-based access control not enforced
     - "Enhanced Lease Data Structure" # Backend-frontend data model mismatch
-    - "Industry News API" # Backend implementation needed
   test_all: false
   test_priority: "high_first"
 
