@@ -433,8 +433,10 @@ async def get_lease_action_items(lease_id: str):
     """Get action items for a specific lease"""
     action_items = list(db.action_items.find({"lease_id": lease_id}).sort("due_date", 1))
     for item in action_items:
-        item["id"] = str(item["_id"])
-        del item["_id"]
+        if "id" not in item:
+            item["id"] = str(item["_id"])
+        if "_id" in item:
+            del item["_id"]
     return action_items
 
 @app.post("/api/leases/{lease_id}/action-items")
