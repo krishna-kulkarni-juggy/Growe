@@ -190,7 +190,7 @@ frontend:
         agent: "testing"
         comment: "Shipper intake form works excellently with all required fields, shipping cost calculator functionality, form validation, successful submission with confirmation page, and responsive design. Public access works correctly."
 
-  - task: "3PL Partner Portal"
+  - task: "3PL Client Portal"
     implemented: true
     working: true
     file: "frontend/src/components/ClientPortal.js"
