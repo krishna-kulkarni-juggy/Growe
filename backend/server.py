@@ -141,6 +141,42 @@ class ShipperLead(BaseModel):
             datetime: lambda v: v.isoformat() if v else None
         }
 
+class IndustryNews(BaseModel):
+    id: Optional[str] = None
+    title: str
+    summary: str
+    full_content: Optional[str] = None
+    source: str
+    category: str  # Market Trends, Technology, Infrastructure, Sustainability, etc.
+    published_date: datetime
+    read_time: str  # e.g., "3 min"
+    trending: bool = False
+    author: Optional[str] = None
+    tags: List[str] = []
+    created_at: Optional[datetime] = None
+    
+    class Config:
+        json_encoders = {
+            datetime: lambda v: v.isoformat() if v else None
+        }
+
+class ActionItem(BaseModel):
+    id: Optional[str] = None
+    lease_id: str
+    title: str
+    description: str
+    priority: str  # High, Medium, Low
+    status: str  # Pending, In Progress, Completed
+    due_date: Optional[datetime] = None
+    assigned_to: Optional[str] = None
+    completed_at: Optional[datetime] = None
+    created_at: Optional[datetime] = None
+    
+    class Config:
+        json_encoders = {
+            datetime: lambda v: v.isoformat() if v else None
+        }
+
 # Auth functions
 def hash_password(password: str) -> str:
     return bcrypt.hashpw(password.encode('utf-8'), bcrypt.gensalt()).decode('utf-8')
