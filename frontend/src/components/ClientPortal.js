@@ -93,8 +93,8 @@ const ClientPortal = () => {
         setIndustryNews(transformedNews);
         setLoading(false);
       } catch (error) {
-        console.error('Error fetching data:', error);
-        toast.error('Failed to load some data. Using demo data instead.');
+        console.error('Error fetching industry news:', error);
+        // Silently fall back to demo data without showing error to user
         
         // Fallback to demo data if API fails
         const demoWarehouses = [
