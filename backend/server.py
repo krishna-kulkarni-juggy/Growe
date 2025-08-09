@@ -481,8 +481,10 @@ async def get_all_action_items(status: Optional[str] = None, priority: Optional[
     
     action_items = list(db.action_items.find(query).sort("due_date", 1))
     for item in action_items:
-        item["id"] = str(item["_id"])
-        del item["_id"]
+        if "id" not in item:
+            item["id"] = str(item["_id"])
+        if "_id" in item:
+            del item["_id"]
     return action_items
 
 if __name__ == "__main__":
