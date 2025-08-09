@@ -21,7 +21,7 @@ const Navbar = () => {
     { name: 'Map View', href: '/map', icon: Map, roles: ['admin'] },
     { name: 'CRM', href: '/crm', icon: Users, roles: ['admin'] },
     { name: 'Lease Admin', href: '/leases', icon: FileText, roles: ['admin'] },
-    { name: 'Client Portal', href: '/portal', icon: User, roles: ['3pl_partner'] },
+    { name: '3PL Client Portal', href: '/portal', icon: User, roles: ['3pl_partner'] },
     { name: 'Shipper Portal', href: '/shipper-portal', icon: Truck, roles: ['shipper'] },
   ];
 
