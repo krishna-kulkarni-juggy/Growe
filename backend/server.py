@@ -162,7 +162,7 @@ class IndustryNews(BaseModel):
 
 class ActionItem(BaseModel):
     id: Optional[str] = None
-    lease_id: str
+    lease_id: Optional[str] = None  # Made optional for creation via POST endpoint
     title: str
     description: str
     priority: str  # High, Medium, Low
