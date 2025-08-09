@@ -7,7 +7,8 @@ import {
   Briefcase, 
   Clock,
   Inbox,
-  TrendingUp
+  TrendingUp,
+  Truck
 } from 'lucide-react';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell } from 'recharts';
 
