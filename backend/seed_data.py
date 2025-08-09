@@ -32,6 +32,14 @@ def seed_users():
             "role": "3pl_partner",
             "company_name": "Summit Logistics",
             "created_at": datetime.now()
+        },
+        {
+            "id": str(uuid.uuid4()),
+            "email": "shipper@techstart.com",
+            "password": hash_password("shipper123"),
+            "role": "shipper",
+            "company_name": "TechStart Electronics",
+            "created_at": datetime.now()
         }
     ]
     
