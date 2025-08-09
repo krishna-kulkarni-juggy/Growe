@@ -288,13 +288,44 @@ class ClientPortalBackendTester:
                 self.log_test(f"Partner Access {name}", False, f"Exception accessing {endpoint}: {str(e)}")
                 
         # Test endpoints that should be admin-only
-        admin_only_endpoints = [
-            ("/3pls", "POST", "3PL Creation"),
-            ("/warehouses", "POST", "Warehouse Creation"),
-            ("/leases", "POST", "Lease Creation")
+        admin_only_tests = [
+            ("/3pls", "POST", "3PL Creation", {
+                "company_name": "Test Logistics Co",
+                "primary_contact": "John Smith", 
+                "email": "john@testlogistics.com",
+                "phone": "555-0123",
+                "services": ["Warehousing"],
+                "regions_covered": ["West Coast"],
+                "status": "New",
+                "notes": "Test 3PL company",
+                "rep_owner": "Admin User",
+                "number_of_locations": 1
+            }),
+            ("/warehouses", "POST", "Warehouse Creation", {
+                "threepl_id": "test-id",
+                "name": "Test Warehouse",
+                "address": "123 Test St",
+                "city": "Test City",
+                "state": "CA",
+                "zip_code": "90210",
+                "lat": 34.0522,
+                "lng": -118.2437,
+                "growe_represented": True
+            }),
+            ("/leases", "POST", "Lease Creation", {
+                "warehouse_id": "test-warehouse-id",
+                "threepl_id": "test-3pl-id",
+                "start_date": "2024-01-01T00:00:00",
+                "end_date": "2025-01-01T00:00:00",
+                "square_footage": 50000,
+                "landlord": "Test Landlord",
+                "monthly_rent": 25000.00,
+                "status": "Active",
+                "notes": "Test lease"
+            })
         ]
         
-        for endpoint, method, name in admin_only_endpoints:
+        for endpoint, method, name, test_data in admin_only_tests:
             try:
                 if method == "POST":
                     # Try to create with minimal data
