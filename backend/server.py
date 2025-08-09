@@ -395,8 +395,10 @@ async def get_industry_news(category: Optional[str] = None, trending: Optional[b
     
     news = list(db.industry_news.find(query).sort("published_date", -1))
     for article in news:
-        article["id"] = str(article["_id"])
-        del article["_id"]
+        if "id" not in article:
+            article["id"] = str(article["_id"])
+        if "_id" in article:
+            del article["_id"]
     return news
 
 @app.get("/api/industry-news/{news_id}")
