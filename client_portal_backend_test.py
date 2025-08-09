@@ -308,8 +308,11 @@ class ClientPortalBackendTester:
                 elif response.status_code == 422:
                     # Validation error means they have access but data is invalid
                     self.log_test(f"Admin-Only {name}", False, f"3PL partner has {method} access to {endpoint} - should be admin-only")
+                elif response.status_code == 200 or response.status_code == 201:
+                    # Success means they have access
+                    self.log_test(f"Admin-Only {name}", False, f"3PL partner has {method} access to {endpoint} - should be admin-only")
                 else:
-                    self.log_test(f"Admin-Only {name}", True, f"3PL partner correctly restricted from {endpoint}")
+                    self.log_test(f"Admin-Only {name}", True, f"3PL partner correctly restricted from {endpoint} (HTTP {response.status_code})")
             except Exception as e:
                 self.log_test(f"Admin-Only {name}", False, f"Exception testing {endpoint}: {str(e)}")
                 
