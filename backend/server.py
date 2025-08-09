@@ -389,11 +389,11 @@ async def get_industry_news(category: Optional[str] = None, trending: Optional[b
 @app.get("/api/industry-news/{news_id}")
 async def get_industry_news_by_id(news_id: str):
     """Get a specific industry news article by ID"""
-    article = db.industry_news.find_one({"_id": news_id}) or db.industry_news.find_one({"id": news_id})
+    article = db.industry_news.find_one({"id": news_id})
     if not article:
         raise HTTPException(status_code=404, detail="News article not found")
     
-    article["id"] = str(article.get("_id", news_id))
+    article["id"] = str(article["_id"]) if "_id" in article else article["id"]
     if "_id" in article:
         del article["_id"]
     return article
