@@ -160,6 +160,19 @@ class IndustryNews(BaseModel):
             datetime: lambda v: v.isoformat() if v else None
         }
 
+class ActionItemUpdate(BaseModel):
+    title: Optional[str] = None
+    description: Optional[str] = None
+    priority: Optional[str] = None  # High, Medium, Low
+    status: Optional[str] = None  # Pending, In Progress, Completed
+    due_date: Optional[datetime] = None
+    assigned_to: Optional[str] = None
+    
+    class Config:
+        json_encoders = {
+            datetime: lambda v: v.isoformat() if v else None
+        }
+
 class ActionItem(BaseModel):
     id: Optional[str] = None
     lease_id: Optional[str] = None  # Made optional for creation via POST endpoint
